@@ -67,6 +67,28 @@ npm run dist
 release/
 ```
 
+## GitHub Actions 自动发布
+
+仓库已配置 GitHub Actions：`.github/workflows/release.yml`。
+
+触发方式：
+
+- 推送版本标签 `v*` 时自动构建 Windows 安装包，并上传到 GitHub Release
+- 也可以在 GitHub Actions 页面手动运行 workflow，手动运行只产出构建 artifact，不创建 Release
+
+发布新版本示例：
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+构建产物包括：
+
+- `Markdown Mermaid Quick Viewer-<version>-win-x64.exe`
+- `latest.yml`
+- `.blockmap`
+
 ## 使用方式
 
 ### 方式一：快捷键预览

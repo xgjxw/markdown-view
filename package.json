@@ -3,7 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "description": "System-level Markdown and Mermaid quick viewer.",
+  "author": "xgjxw",
   "main": "electron/main.cjs",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/xgjxw/markdown-view.git"
+  },
   "scripts": {
     "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on tcp:127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
     "build": "tsc && vite build",
@@ -33,8 +38,9 @@
     "wait-on": "^9.0.3"
   },
   "build": {
-    "appId": "com.local.markdown-mermaid-quick-viewer",
+    "appId": "com.xgjxw.markdown-view",
     "productName": "Markdown Mermaid Quick Viewer",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "files": [
       "dist/**/*",
       "electron/**/*",
@@ -44,7 +50,27 @@
       "output": "release"
     },
     "win": {
-      "target": "nsis"
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Markdown Mermaid Quick Viewer"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "xgjxw",
+      "repo": "markdown-view"
     }
   }
 }
